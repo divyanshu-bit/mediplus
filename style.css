@@ -1,0 +1,373 @@
+/* General Styles */
+:root {
+    --primary-color: #00a896;
+    --secondary-color: #005f73;
+    --dark-bg: #0a192f;
+    --light-bg: #f8f9fa;
+    --text-light: #e6f1ff;
+    --text-dark: #343a40;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+html {
+    background-color: var(--dark-bg);
+}
+
+body {
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: transparent; /* Allow canvas to be visible */
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.6;
+    /* overflow-x: hidden; removed */
+}
+
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%; /* Initial width */
+    height: 5px; /* Height of the bar */
+    background-color: var(--primary-color); /* Theme color */
+    z-index: 9999; /* Ensure it's on top */
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 15px;
+}
+
+#about .container {
+    display: flex;
+    align-items: flex-start; /* Align items to the top */
+    gap: 40px; /* Space between columns */
+}
+
+.about-column-left {
+    flex: 0 0 30%; /* Don't grow, don't shrink, base width 30% */
+    max-width: 30%;
+}
+
+.about-column-right {
+    flex: 1; /* Grow to fill remaining space */
+}
+
+.about-column-left h2 {
+    text-align: left;
+    margin-bottom: 0; /* Adjust as needed for spacing with paragraph */
+}
+
+@media (max-width: 768px) {
+    #about .container {
+        flex-direction: column;
+        gap: 20px; /* Adjust gap for single column */
+    }
+
+    .about-column-left,
+    .about-column-right {
+        flex: none; /* Remove flex properties */
+        max-width: 100%; /* Take full width */
+    }
+
+    .about-column-left h2 {
+        text-align: center; /* Revert h2 alignment for single column */
+    }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3em;
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+/* Header */
+header {
+    background-color: rgba(10, 25, 47, 0.85);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding-bottom: 5px;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+#hero {
+    background: transparent;
+    text-align: center;
+    padding: 150px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 5em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 168, 150, 0.5);
+    overflow: hidden; /* For typewriter effect */
+    white-space: nowrap; /* For typewriter effect */
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 18px 35px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+    border: 1px solid var(--primary-color);
+}
+
+.cta-button:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* Sections */
+section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(10, 25, 47, 0.5);
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    font-size: 1.2em;
+}
+
+#problem-solving, #business-improvement {
+    /* background-color removed to inherit from section */
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.product-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255, 255, 255, 0.15); /* Slightly more opaque on hover */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* More prominent shadow */
+}
+
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.product-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* Technology Section */
+#technology {
+    /* background-color removed to inherit from section */
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+
+.tech-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.tech-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Why Us Section */
+.why-us-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.why-us-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.why-us-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* Vision & Mission Section */
+.vision-mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.vision-card, .mission-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 50px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.vision-card h2, .mission-card h2 {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+/* Testimonials Section */
+#testimonials {
+    /* background-color removed to inherit from section */
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: transparent;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.testimonial-card h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background-color: #0a192f;
+    text-align: center;
+    padding: 80px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    display: grid;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    font-family: 'Lato', sans-serif;
+}
+
+.contact-form button {
+    width: auto;
+    justify-self: center;
+}
